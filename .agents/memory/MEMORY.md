@@ -1,0 +1,1 @@
+- [AYZEN project setup](ayzen-setup.md) — complex monorepo; startup migrations in api-server/src/index.ts auto-run DDL; demo accounts need bcrypt hashes (not raw SHA-256 from migrations)

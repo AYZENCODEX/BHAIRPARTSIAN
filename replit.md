@@ -1,45 +1,48 @@
-# [Project name]
+# AYZEN — Crypto Airdrop Command Center
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+## Project Overview
+AYZEN is a professional crypto airdrop operator platform. It lets users track airdrops, manage vault entities (accounts, wallets, KYC, 2FA), complete tasks, and analyze wallet performance across 20+ chains.
 
-## Run & Operate
+## Architecture
+This is a **pnpm monorepo** with three artifacts:
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+| Artifact | Dir | Purpose |
+|----------|-----|---------|
+| `ayzen` (web) | `artifacts/ayzen` | React + Vite frontend (Tailwind, shadcn/ui, Wouter routing) |
+| `api-server` (api) | `artifacts/api-server` | Express 5 backend (pino logging, JWT auth, Drizzle ORM) |
+| `mockup-sandbox` (design) | `artifacts/mockup-sandbox` | Component preview server (design canvas only) |
 
-## Stack
+Shared libraries live under `lib/`:
+- `lib/db` — Drizzle ORM schema + DB connection (PostgreSQL via `DATABASE_URL`)
+- `lib/api-zod` — shared Zod schemas / API types
+- `lib/api-client-react` — React Query hooks + `customFetch` for all API calls
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+## How to Run
+Workflows are configured and auto-start:
+- **Frontend**: `pnpm --filter @workspace/ayzen run dev` → port from `$PORT`
+- **API Server**: `pnpm --filter @workspace/api-server run dev` → port 8080
 
-## Where things live
+The API server builds then starts (`build.mjs` → `dist/index.mjs`). DB migrations run automatically on boot.
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+## Environment Secrets Required
+| Secret | Purpose |
+|--------|---------|
+| `DATABASE_URL` | PostgreSQL connection string |
+| `SESSION_SECRET` | Express session signing |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET` | Supabase (auth + storage) |
+| `VAULT_FIELD_ENCRYPTION_KEY`, `PHRASE_ENCRYPTION_KEY` | Vault credential encryption at rest |
+| `TELEGRAM_BOT_TOKEN` | Telegram bot integration |
+| `RESEND_API_KEY` | Transactional email via Resend |
+| `GROQ_API_KEY`, `OPENROUTER_API_KEY` | AI features |
+| `CLOUDFLARE_API_KEY` | Cloudflare integration |
 
-## Architecture decisions
+## Key Conventions
+- All routes are defined in `artifacts/ayzen/src/lib/route-config.tsx` — add a page by adding one entry there
+- Vault sidebar sections are in `artifacts/ayzen/src/components/layout/vault-sidebar.tsx`
+- DB migrations are append-only `ALTER TABLE ... ADD COLUMN IF NOT EXISTS` statements in `artifacts/api-server/src/index.ts` (`MIGRATIONS` array)
+- Sensitive vault fields are encrypted at rest via `lib/vault-crypto.ts` using `VAULT_FIELD_ENCRYPTION_KEY`
+- API routes are split by domain in `artifacts/api-server/src/routes/`
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
-
-## User preferences
-
-_Populate as you build — explicit user instructions worth remembering across sessions._
-
-## Gotchas
-
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+## User Preferences
+- Keep existing project structure and conventions — no restructuring unless asked
+- Migrations are always `IF NOT EXISTS` to be safe on re-boot
