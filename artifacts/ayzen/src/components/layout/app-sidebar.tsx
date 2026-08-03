@@ -358,56 +358,7 @@ const MODERATOR_NAV: NavGroup[] = [
   {
     label: "Vault", icon: Vault,
     items: [
-      {
-        label: "Account", icon: UserCircle,
-        children: [
-          { href: "/vault?tab=entity",  label: "Entity",     icon: Shield,      pluginSlug: "vault" },
-          { href: "/vault?tab=local",   label: "Local",      icon: Smartphone,  pluginSlug: "vault" },
-          { href: "/vault?tab=kyc",     label: "KYC",        icon: ShieldCheck, pluginSlug: "vault" },
-          { href: "/vault?tab=game",    label: "Game",       icon: Gamepad2,    pluginSlug: "vault" },
-        ],
-      },
-      { href: "/vault?tab=wallet",  label: "Wallet",     icon: Wallet,      pluginSlug: "vault" },
-      { href: "/vault/projects",    label: "Enrolled Entities", icon: ClipboardList, pluginSlug: "vault" },
-      {
-        label: "2FA Access", icon: QrCode,
-        children: [
-          { href: "/vault/2fa/kyc",    label: "KYC",    icon: ShieldCheck, pluginSlug: "vault" },
-          { href: "/vault/2fa/local",  label: "Local",  icon: Smartphone,  pluginSlug: "vault" },
-          { href: "/vault/2fa/entity", label: "Entity", icon: Shield,      pluginSlug: "vault" },
-          { href: "/vault/2fa/game",   label: "Game",   icon: Gamepad2,    pluginSlug: "vault" },
-          { href: "/vault/2fa/other",  label: "Other",  icon: QrCode,      pluginSlug: "vault" },
-        ],
-      },
-      {
-        label: "Mail Hub", icon: Mail,
-        children: [
-          { href: "/vault?tab=mail&view=overview", label: "Overview", icon: LayoutDashboard, pluginSlug: "vault" },
-          {
-            label: "Mail", icon: Inbox,
-            children: [
-              { href: "/vault/mail-hub/kyc",    label: "KYC",    icon: ShieldCheck, pluginSlug: "vault" },
-              { href: "/vault/mail-hub/local",  label: "Local",  icon: Smartphone,  pluginSlug: "vault" },
-              { href: "/vault/mail-hub/entity", label: "Entity", icon: Shield,      pluginSlug: "vault" },
-              { href: "/vault/mail-hub/game",   label: "Game",   icon: Gamepad2,    pluginSlug: "vault" },
-            ],
-          },
-          { href: "/vault?tab=mail&view=settings", label: "Settings", icon: Settings, pluginSlug: "vault" },
-        ],
-      },
-      {
-        // Phase 4 — Vault Sidebar Restructure: entities enrolled into Vault,
-        // vault-level PIN security, backup-code recovery, and sharing —
-        // each is its own /vault/<section> route with a dedicated left-hand
-        // sidebar (see components/layout/vault-sidebar.tsx).
-        label: "Manage", icon: ShieldCheck,
-        children: [
-          { href: "/vault/enroll",   label: "Enroll",   icon: UserPlus,    pluginSlug: "vault" },
-          { href: "/vault/security", label: "Security", icon: ShieldCheck, pluginSlug: "vault" },
-          { href: "/vault/backup",   label: "Backup",   icon: HardDrive,   pluginSlug: "vault" },
-          { href: "/vault/shared",   label: "Shared",   icon: Share2,      pluginSlug: "vault" },
-        ],
-      },
+      { href: "/vault", label: "Vault", icon: Vault },
     ],
   },
   {
@@ -693,56 +644,7 @@ const TEAM_LEADER_NAV: NavGroup[] = [
   {
     label: "Vault", icon: Vault,
     items: [
-      {
-        label: "Account", icon: UserCircle,
-        children: [
-          { href: "/vault?tab=entity",  label: "Entity",     icon: Shield,      pluginSlug: "vault" },
-          { href: "/vault?tab=local",   label: "Local",      icon: Smartphone,  pluginSlug: "vault" },
-          { href: "/vault?tab=kyc",     label: "KYC",        icon: ShieldCheck, pluginSlug: "vault" },
-          { href: "/vault?tab=game",    label: "Game",       icon: Gamepad2,    pluginSlug: "vault" },
-        ],
-      },
-      { href: "/vault?tab=wallet",  label: "Wallet",     icon: Wallet,      pluginSlug: "vault" },
-      { href: "/vault/projects",    label: "Enrolled Entities", icon: ClipboardList, pluginSlug: "vault" },
-      {
-        label: "2FA Access", icon: QrCode,
-        children: [
-          { href: "/vault/2fa/kyc",    label: "KYC",    icon: ShieldCheck, pluginSlug: "vault" },
-          { href: "/vault/2fa/local",  label: "Local",  icon: Smartphone,  pluginSlug: "vault" },
-          { href: "/vault/2fa/entity", label: "Entity", icon: Shield,      pluginSlug: "vault" },
-          { href: "/vault/2fa/game",   label: "Game",   icon: Gamepad2,    pluginSlug: "vault" },
-          { href: "/vault/2fa/other",  label: "Other",  icon: QrCode,      pluginSlug: "vault" },
-        ],
-      },
-      {
-        label: "Mail Hub", icon: Mail,
-        children: [
-          { href: "/vault?tab=mail&view=overview", label: "Overview", icon: LayoutDashboard, pluginSlug: "vault" },
-          {
-            label: "Mail", icon: Inbox,
-            children: [
-              { href: "/vault/mail-hub/kyc",    label: "KYC",    icon: ShieldCheck, pluginSlug: "vault" },
-              { href: "/vault/mail-hub/local",  label: "Local",  icon: Smartphone,  pluginSlug: "vault" },
-              { href: "/vault/mail-hub/entity", label: "Entity", icon: Shield,      pluginSlug: "vault" },
-              { href: "/vault/mail-hub/game",   label: "Game",   icon: Gamepad2,    pluginSlug: "vault" },
-            ],
-          },
-          { href: "/vault?tab=mail&view=settings", label: "Settings", icon: Settings, pluginSlug: "vault" },
-        ],
-      },
-      {
-        // Phase 4 — Vault Sidebar Restructure: entities enrolled into Vault,
-        // vault-level PIN security, backup-code recovery, and sharing —
-        // each is its own /vault/<section> route with a dedicated left-hand
-        // sidebar (see components/layout/vault-sidebar.tsx).
-        label: "Manage", icon: ShieldCheck,
-        children: [
-          { href: "/vault/enroll",   label: "Enroll",   icon: UserPlus,    pluginSlug: "vault" },
-          { href: "/vault/security", label: "Security", icon: ShieldCheck, pluginSlug: "vault" },
-          { href: "/vault/backup",   label: "Backup",   icon: HardDrive,   pluginSlug: "vault" },
-          { href: "/vault/shared",   label: "Shared",   icon: Share2,      pluginSlug: "vault" },
-        ],
-      },
+      { href: "/vault", label: "Vault", icon: Vault },
     ],
   },
   {
@@ -993,55 +895,7 @@ const USER_NAV: NavGroup[] = [
   {
     label: "Vault", icon: Vault,
     items: [
-      {
-        label: "Account", icon: UserCircle,
-        children: [
-          { href: "/vault?tab=entity",  label: "Entity",     icon: Shield,      pluginSlug: "vault" },
-          { href: "/vault?tab=local",   label: "Local",      icon: Smartphone,  pluginSlug: "vault" },
-          { href: "/vault?tab=kyc",     label: "KYC",        icon: ShieldCheck, pluginSlug: "vault" },
-          { href: "/vault?tab=game",    label: "Game",       icon: Gamepad2,    pluginSlug: "vault" },
-        ],
-      },
-      { href: "/vault?tab=wallet",  label: "Wallet",     icon: Wallet,      pluginSlug: "vault" },
-      {
-        label: "2FA Access", icon: QrCode,
-        children: [
-          { href: "/vault/2fa/kyc",    label: "KYC",    icon: ShieldCheck, pluginSlug: "vault" },
-          { href: "/vault/2fa/local",  label: "Local",  icon: Smartphone,  pluginSlug: "vault" },
-          { href: "/vault/2fa/entity", label: "Entity", icon: Shield,      pluginSlug: "vault" },
-          { href: "/vault/2fa/game",   label: "Game",   icon: Gamepad2,    pluginSlug: "vault" },
-          { href: "/vault/2fa/other",  label: "Other",  icon: QrCode,      pluginSlug: "vault" },
-        ],
-      },
-      {
-        label: "Mail Hub", icon: Mail,
-        children: [
-          { href: "/vault?tab=mail&view=overview", label: "Overview", icon: LayoutDashboard, pluginSlug: "vault" },
-          {
-            label: "Mail", icon: Inbox,
-            children: [
-              { href: "/vault/mail-hub/kyc",    label: "KYC",    icon: ShieldCheck, pluginSlug: "vault" },
-              { href: "/vault/mail-hub/local",  label: "Local",  icon: Smartphone,  pluginSlug: "vault" },
-              { href: "/vault/mail-hub/entity", label: "Entity", icon: Shield,      pluginSlug: "vault" },
-              { href: "/vault/mail-hub/game",   label: "Game",   icon: Gamepad2,    pluginSlug: "vault" },
-            ],
-          },
-          { href: "/vault?tab=mail&view=settings", label: "Settings", icon: Settings, pluginSlug: "vault" },
-        ],
-      },
-      {
-        // Phase 4 — Vault Sidebar Restructure: entities enrolled into Vault,
-        // vault-level PIN security, backup-code recovery, and sharing —
-        // each is its own /vault/<section> route with a dedicated left-hand
-        // sidebar (see components/layout/vault-sidebar.tsx).
-        label: "Manage", icon: ShieldCheck,
-        children: [
-          { href: "/vault/enroll",   label: "Enroll",   icon: UserPlus,    pluginSlug: "vault" },
-          { href: "/vault/security", label: "Security", icon: ShieldCheck, pluginSlug: "vault" },
-          { href: "/vault/backup",   label: "Backup",   icon: HardDrive,   pluginSlug: "vault" },
-          { href: "/vault/shared",   label: "Shared",   icon: Share2,      pluginSlug: "vault" },
-        ],
-      },
+      { href: "/vault", label: "Vault", icon: Vault },
     ],
   },
   {
