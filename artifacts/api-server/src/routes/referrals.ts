@@ -173,7 +173,7 @@ router.get("/admin/referrals", requireAdmin, async (req, res): Promise<void> => 
 // ── PATCH /api/admin/referrals/:id/reward — mark paid ─────────────────────
 router.patch("/admin/referrals/:id/reward", requireAdmin, async (req, res): Promise<void> => {
 
-  const id = parseInt(req.params.id, 10);
+  const id = parseInt(req.params.id as string, 10);
   const [updated] = await db.update(referralsTable)
     .set({ rewardPaid: true, paidAt: new Date() })
     .where(eq(referralsTable.id, id))

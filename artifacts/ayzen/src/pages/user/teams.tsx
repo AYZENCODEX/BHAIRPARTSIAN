@@ -14,7 +14,7 @@ import {
   KeyRound, Clock, Check, X, Lock, Wallet, Swords, ListTodo,
   Bell, ChevronDown, ChevronUp, ArrowLeft, LayoutDashboard,
   Smartphone, Mail, Search, Link2, Copy, Globe, AtSign,
-  Boxes, MoreHorizontal, LogOut,
+  Boxes, MoreHorizontal, LogOut, Wifi,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";

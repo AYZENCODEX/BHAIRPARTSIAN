@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { db, vaultEntriesTable, vaultEntityLinksTable } from "@workspace/db";
-import { eq, and, or, inArray } from "drizzle-orm";
+import { eq, and, or, inArray, sql } from "drizzle-orm";
 import { requireAuth } from "../middlewares/auth";
 
 const router = Router();

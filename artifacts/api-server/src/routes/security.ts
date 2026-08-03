@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { pool } from "@workspace/db";
+import crypto from "node:crypto";
 import { requireAuth } from "../middlewares/auth";
 import { generateBase32Secret, totpVerify, totpUri } from "../lib/totp";
 let QRCode: any = null;

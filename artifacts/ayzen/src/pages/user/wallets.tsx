@@ -879,7 +879,7 @@ export default function UserWallets() {
                 {/* Expanded details — with sub-tabs: Details | Profile | Gas */}
                 {isExpanded && (() => {
                   const subTab = walletSubTab[wallet.id] ?? "details";
-                  const setSubTab = (t: "details" | "profile" | "gas") => setWalletSubTab(prev => ({ ...prev, [wallet.id]: t }));
+                  const setSubTab = (t: "details" | "profile" | "gas" | "health") => setWalletSubTab(prev => ({ ...prev, [wallet.id]: t }));
                   const tokens = walletTokens[wallet.id] ?? [];
                   const tokenForm = addTokenForm[wallet.id] ?? { name: "", price: "", amount: "", blockchain: "" };
                   const isWarning = GAS_WARNING_CHAINS.has(wallet.chain) && wallet.balanceUsd < 0.05;

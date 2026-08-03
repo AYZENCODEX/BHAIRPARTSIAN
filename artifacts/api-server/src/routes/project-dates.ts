@@ -80,7 +80,7 @@ router.get("/project-dates", requireAuth, async (req, res): Promise<void> => {
 
 // ─── GET /projects/:id/dates — dates for one project (project detail page) ───
 router.get("/projects/:id/dates", requireAuth, async (req, res): Promise<void> => {
-  const projectId = parseInt(req.params.id, 10);
+  const projectId = parseInt(req.params.id as string, 10);
   const rows = await db.select().from(projectDatesTable)
     .where(eq(projectDatesTable.projectId, projectId));
   rows.sort((a, b) => a.eventDate.getTime() - b.eventDate.getTime());
@@ -89,7 +89,7 @@ router.get("/projects/:id/dates", requireAuth, async (req, res): Promise<void> =
 
 // ─── POST /projects/:id/dates — add a date (admin) ────────────────────────────
 router.post("/projects/:id/dates", requireAdmin, async (req, res): Promise<void> => {
-  const projectId = parseInt(req.params.id, 10);
+  const projectId = parseInt(req.params.id as string, 10);
   const { label, eventType, eventDate, notes } = req.body as {
     label?: string; eventType?: string; eventDate?: string; notes?: string;
   };
@@ -113,7 +113,7 @@ router.post("/projects/:id/dates", requireAdmin, async (req, res): Promise<void>
 
 // ─── PATCH /project-dates/:id — edit a date (admin) ──────────────────────────
 router.patch("/project-dates/:id", requireAdmin, async (req, res): Promise<void> => {
-  const id = parseInt(req.params.id, 10);
+  const id = parseInt(req.params.id as string, 10);
   const { label, eventType, eventDate, notes } = req.body as {
     label?: string; eventType?: string; eventDate?: string; notes?: string;
   };
@@ -140,7 +140,7 @@ router.patch("/project-dates/:id", requireAdmin, async (req, res): Promise<void>
 
 // ─── DELETE /project-dates/:id — remove a date (admin) ───────────────────────
 router.delete("/project-dates/:id", requireAdmin, async (req, res): Promise<void> => {
-  const id = parseInt(req.params.id, 10);
+  const id = parseInt(req.params.id as string, 10);
   const [row] = await db.delete(projectDatesTable).where(eq(projectDatesTable.id, id)).returning();
   if (!row) { res.status(404).json({ error: "Date not found" }); return; }
   res.json({ success: true });

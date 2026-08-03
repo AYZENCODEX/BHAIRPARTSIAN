@@ -71,7 +71,7 @@ router.get("/spot/pairs", requireAuth, async (_req, res): Promise<void> => {
 
 // ── GET /spot/orderbook/:pair — live bids/asks (aggregated by price) ──────────
 router.get("/spot/orderbook/:pair", requireAuth, async (req, res): Promise<void> => {
-  const pair = decodeURIComponent(req.params.pair);
+  const pair = decodeURIComponent(req.params.pair as string);
   try {
     assertPair(pair);
     const bids = await pool.query(
@@ -96,7 +96,7 @@ router.get("/spot/orderbook/:pair", requireAuth, async (req, res): Promise<void>
 
 // ── GET /spot/trades/:pair — recent tape ───────────────────────────────────────
 router.get("/spot/trades/:pair", requireAuth, async (req, res): Promise<void> => {
-  const pair = decodeURIComponent(req.params.pair);
+  const pair = decodeURIComponent(req.params.pair as string);
   try {
     assertPair(pair);
     const r = await pool.query(
@@ -109,7 +109,7 @@ router.get("/spot/trades/:pair", requireAuth, async (req, res): Promise<void> =>
 
 // ── GET /spot/candles/:pair?interval=1h&limit=100 — OHLC bucketed from trades ──
 router.get("/spot/candles/:pair", requireAuth, async (req, res): Promise<void> => {
-  const pair = decodeURIComponent(req.params.pair);
+  const pair = decodeURIComponent(req.params.pair as string);
   const { interval = "1h", limit = 100 } = req.query as any;
   const bucketSql: Record<string, string> = {
     "1m": "minute", "5m": "5 minutes", "15m": "15 minutes",

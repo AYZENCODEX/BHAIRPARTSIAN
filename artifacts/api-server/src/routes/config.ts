@@ -33,7 +33,7 @@ router.get("/admin/config/domains", requireDev, async (_req, res): Promise<void>
 
 // ── GET /admin/config/:domain — flat list of entries for one domain ────────
 router.get("/admin/config/:domain", requireDev, async (req, res): Promise<void> => {
-  const domain = req.params.domain;
+  const domain = req.params.domain as string;
   await ensureSeeded(domain);
   const rows = await db.select().from(configEntriesTable)
     .where(eq(configEntriesTable.domain, domain))
@@ -43,7 +43,7 @@ router.get("/admin/config/:domain", requireDev, async (req, res): Promise<void> 
 
 // ── POST /admin/config/:domain — add an entry ───────────────────────────────
 router.post("/admin/config/:domain", requireDev, async (req, res): Promise<void> => {
-  const domain = req.params.domain;
+  const domain = req.params.domain as string;
   const { data } = req.body as { data?: Record<string, unknown> };
   if (!data || typeof data !== "object") { res.status(400).json({ error: "data (object) is required" }); return; }
   const siblings = await db.select().from(configEntriesTable).where(eq(configEntriesTable.domain, domain));
@@ -55,8 +55,8 @@ router.post("/admin/config/:domain", requireDev, async (req, res): Promise<void>
 
 // ── PATCH /admin/config/:domain/:id — edit data / enable / reorder ─────────
 router.patch("/admin/config/:domain/:id", requireDev, async (req, res): Promise<void> => {
-  const domain = req.params.domain;
-  const id = parseInt(req.params.id, 10);
+  const domain = req.params.domain as string;
+  const id = parseInt(req.params.id as string, 10);
   const { data, enabled, sortOrder } = req.body as { data?: Record<string, unknown>; enabled?: boolean; sortOrder?: number };
 
   const updates: Record<string, unknown> = { updatedAt: new Date() };
@@ -73,8 +73,8 @@ router.patch("/admin/config/:domain/:id", requireDev, async (req, res): Promise<
 
 // ── DELETE /admin/config/:domain/:id ────────────────────────────────────────
 router.delete("/admin/config/:domain/:id", requireDev, async (req, res): Promise<void> => {
-  const domain = req.params.domain;
-  const id = parseInt(req.params.id, 10);
+  const domain = req.params.domain as string;
+  const id = parseInt(req.params.id as string, 10);
   await db.delete(configEntriesTable).where(and(eq(configEntriesTable.id, id), eq(configEntriesTable.domain, domain)));
   res.json({ ok: true });
 });

@@ -23,7 +23,7 @@ async function ensureSeeded(pageKey: string): Promise<void> {
 //    order. No dev/admin restriction — every user needs their dashboard's
 //    layout, not just devs. Only sectionKey/sortOrder/visible, no labels.
 router.get("/layout/:pageKey", requireAuth, async (req, res): Promise<void> => {
-  const pageKey = req.params.pageKey;
+  const pageKey = req.params.pageKey as string;
   if (!LAYOUT_PAGE_MAP[pageKey]) { res.status(404).json({ error: "Unknown page" }); return; }
   await ensureSeeded(pageKey);
   const rows = await db.select().from(pageLayoutsTable)
@@ -39,7 +39,7 @@ router.get("/admin/layout/pages", requireDev, async (_req, res): Promise<void> =
 
 // ── GET /admin/layout/:pageKey — current order + visibility, seeded ────────
 router.get("/admin/layout/:pageKey", requireDev, async (req, res): Promise<void> => {
-  const pageKey = req.params.pageKey;
+  const pageKey = req.params.pageKey as string;
   if (!LAYOUT_PAGE_MAP[pageKey]) { res.status(404).json({ error: "Unknown page" }); return; }
   await ensureSeeded(pageKey);
   const rows = await db.select().from(pageLayoutsTable)
@@ -52,7 +52,7 @@ router.get("/admin/layout/:pageKey", requireDev, async (req, res): Promise<void>
 
 // ── PATCH /admin/layout/:pageKey — bulk save order + visibility ────────────
 router.patch("/admin/layout/:pageKey", requireDev, async (req, res): Promise<void> => {
-  const pageKey = req.params.pageKey;
+  const pageKey = req.params.pageKey as string;
   if (!LAYOUT_PAGE_MAP[pageKey]) { res.status(404).json({ error: "Unknown page" }); return; }
   const { sections } = req.body as { sections?: { sectionKey: string; sortOrder: number; visible: boolean }[] };
   if (!Array.isArray(sections) || sections.length === 0) { res.status(400).json({ error: "sections array is required" }); return; }
