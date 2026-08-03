@@ -84,7 +84,7 @@ function VaultNeeds2FAScreen() {
             Vault requires two-factor authentication. Enable it on your account first.
           </p>
         </div>
-        <Link href="/security">
+        <Link href="/vault/security">
           <Button size="sm" className="font-mono text-xs uppercase tracking-wider">
             Go to Security Settings
           </Button>

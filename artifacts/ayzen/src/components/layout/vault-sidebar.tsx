@@ -15,7 +15,7 @@
  * Desktop (sm+): vertical sidebar list.
  */
 import { useState, useEffect } from "react";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import {
   Wallet, ShieldCheck, Mail, BookKey,
   LayoutDashboard, FolderGit2, Link2,
@@ -90,12 +90,23 @@ const ALL_ITEMS = [
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
-function matchHref(href: string, location: string): boolean {
-  if (href === location) return true;
-  // Match /vault?tab=X by checking both path and query
+/**
+ * Build the full location string from wouter's split pathname + search.
+ * useLocation() returns only the path ("/vault"); useSearch() returns the
+ * query string ("?tab=entity" or "tab=entity" or ""). Combining them lets
+ * matchHref work correctly for items like "/vault?tab=entity".
+ */
+function buildFullLocation(pathname: string, search: string): string {
+  if (!search) return pathname;
+  return `${pathname}${search.startsWith("?") ? search : `?${search}`}`;
+}
+
+function matchHref(href: string, fullLocation: string): boolean {
+  if (href === fullLocation) return true;
+  // Match /vault?tab=X by checking both path and query params
   if (href.includes("?")) {
     const [hPath, hQuery] = href.split("?");
-    const [lPath, lQuery] = location.split("?");
+    const [lPath, lQuery] = fullLocation.split("?");
     if (hPath !== lPath) return false;
     const hp = new URLSearchParams(hQuery);
     const lp = new URLSearchParams(lQuery ?? "");
@@ -104,7 +115,8 @@ function matchHref(href: string, location: string): boolean {
     }
     return true;
   }
-  return false;
+  // Prefix match for path-only hrefs (e.g. "/vault/security" matches "/vault/security?...")
+  return fullLocation === href || fullLocation.startsWith(`${href}?`) || fullLocation.startsWith(`${href}/`);
 }
 
 // ── Individual sidebar item ───────────────────────────────────────────────────
@@ -261,7 +273,9 @@ function MobileNav({ location }: { location: string }) {
 }
 
 export function VaultSidebar() {
-  const [location] = useLocation();
+  const [pathname] = useLocation();
+  const search = useSearch();
+  const location = buildFullLocation(pathname, search);
 
   return (
     <>
