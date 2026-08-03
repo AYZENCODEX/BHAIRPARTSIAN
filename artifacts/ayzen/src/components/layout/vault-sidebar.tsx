@@ -25,13 +25,12 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// ── ACCOUNT — main vault tabs (entity, local, kyc, game, wallet) ─────────────
+// ── ACCOUNT — main vault tabs (entity, local, kyc, game) ─────────────────────
 const ACCOUNT_ITEMS = [
   { href: "/vault?tab=entity",  label: "Entity",  icon: Shield },
   { href: "/vault?tab=local",   label: "Local",   icon: Smartphone },
   { href: "/vault?tab=kyc",     label: "KYC",     icon: ShieldCheck },
   { href: "/vault?tab=game",    label: "Game",    icon: Gamepad2 },
-  { href: "/vault?tab=wallet",  label: "Wallet",  icon: Wallet },
 ] as const;
 
 // ── ACCESS — security tools (flat) ───────────────────────────────────────────
